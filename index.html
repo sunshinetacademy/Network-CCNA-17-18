@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sunshine T Academy — Networking Course Lectures 17 and 18">
+<title>Sunshine T Academy | Networking 17 & 18</title>
+<style>
+:root{--navy:#101b35;--blue:#2563eb;--cyan:#20bfd5;--gold:#f5b942;--ink:#172033;--muted:#64748b;--bg:#f3f7fc;--line:#dce5f0;--green:#0d9872}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+.wrap{width:min(1080px,calc(100% - 30px));margin:auto}.hero{color:#fff;padding:45px 0;background:radial-gradient(circle at 15% 15%,#2858a6 0,transparent 32%),linear-gradient(125deg,#0b1429,#142b52 65%,#10475b)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:25px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--gold),#ff8a42);display:grid;place-items:center;color:#14213b;font-weight:900;font-size:25px}.brand small{display:block;color:#c9d9f4}.tag{display:inline-block;border:1px solid #ffffff44;background:#ffffff17;border-radius:30px;padding:4px 12px;font-size:12px;color:#eaf5ff}.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.3;margin:12px 0}.hero p{color:#d7e5fb;max-width:780px;margin:0}
+nav{position:sticky;top:0;z-index:4;background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:8px;overflow:auto;padding:9px 0}nav a{text-decoration:none;white-space:nowrap;padding:7px 13px;border-radius:9px;color:#334155;font-size:14px}nav a:hover{background:#eaf2ff;color:var(--blue)}
+main{padding:28px 0 55px}.panel,.lesson{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px #18365c09;margin-bottom:23px;overflow:hidden}.panel{padding:22px}.panel h2{margin:0 0 8px;color:var(--navy)}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin:14px 0}.tile{background:#f7faff;border:1px solid #e1eaf6;border-radius:14px;padding:15px}.tile b{display:block;color:#17418b;margin-bottom:4px}.lesson-head{padding:25px;background:linear-gradient(110deg,#eaf2ff,#f5fbff);border-bottom:1px solid var(--line)}.num{color:var(--blue);font-weight:bold;font-size:13px}.lesson-head h2{direction:ltr;text-align:right;color:var(--navy);font-size:clamp(23px,4vw,34px);margin:4px 0}.lesson-head p{margin:0;color:#53657d}.content{padding:23px}.content h3{font-size:20px;color:var(--navy);margin:25px 0 8px}.content h3:first-child{margin-top:0}.content p{margin:8px 0}.ltr{direction:ltr;unicode-bidi:embed;display:inline-block;font-family:Arial,sans-serif}
+.callout{border-right:4px solid var(--cyan);background:#effbff;padding:13px 16px;border-radius:10px;margin:15px 0}.warning{border-color:var(--gold);background:#fff9e9}.good{border-color:var(--green);background:#effbf6}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}th,td{border:1px solid var(--line);padding:10px;text-align:right;vertical-align:top}th{background:#eef4fc;color:#18345f}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:17px 0}.flow span{background:#10284d;color:white;padding:9px 13px;border-radius:9px;direction:ltr}.flow i{font-style:normal;color:var(--blue);font-weight:bold}
+.code{direction:ltr;text-align:left;background:#0d172b;color:#d7e7ff;padding:15px;border-radius:12px;overflow:auto;font:14px/1.8 Consolas,monospace;white-space:pre}
+.quiz{background:#f8faff;border:1px solid var(--line);padding:16px;border-radius:14px}.quiz ol{padding-right:22px}.pill{display:inline-block;background:#eaf2ff;color:#17418b;border-radius:30px;padding:3px 10px;font-size:12px;margin:3px}
+footer{background:#101b35;color:#d8e4f6;text-align:center;padding:26px 15px}footer b{color:#fff}
+@media(max-width:600px){.hero{padding:30px 0}.content{padding:16px}.lesson-head{padding:19px}table{font-size:12px}th,td{padding:7px}}
+@media print{nav{position:static}.lesson{break-inside:avoid;box-shadow:none}.hero{print-color-adjust:exact}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+ <div class="brand"><div class="logo">S</div><div><strong>Sunshine T Academy</strong><small>بنحوّل الحلم لكود</small></div></div>
+ <span class="tag">NETWORKING TRACK · COURSE MATERIAL</span>
+ <h1>منهج الشبكات<br>المحاضرتان 17 و18</h1>
+ <p>دليل تعليمي لفهم منهجية تشخيص أعطال الشبكات، ثم التعرف على Wireshark وتحليل حركة البيانات لفهم ما يحدث داخل الاتصال.</p>
+</div></header>
+<nav><div class="wrap"><a href="#overview">نظرة عامة</a><a href="#l17">المحاضرة 17 · Troubleshooting</a><a href="#l18">المحاضرة 18 · Wireshark</a><a href="#review">المراجعة</a></div></nav>
+<main class="wrap">
+<section class="panel" id="overview">
+<h2>مقدمة المحاضرتين</h2>
+<p>وفق المنهج التفصيلي للكورس، تركز المحاضرة 17 على منهجية تشخيص الأعطال باستخدام أوامر النظام وتحليل الاتصالات. وتركز المحاضرة 18 على قراءة الحزم وفهم DNS وTCP ومشكلات الاتصال باستخدام Wireshark داخل المختبر.</p>
+<div class="grid">
+ <div class="tile"><b>المحاضرة 17</b><span class="ltr">Network Troubleshooting</span><br>منهجية منظمة لتحديد سبب مشكلة الاتصال والتحقق من الحل.</div>
+ <div class="tile"><b>المحاضرة 18</b><span class="ltr">Wireshark & Traffic Analysis</span><br>قراءة الحزم ومتابعة DNS وTCP وتحليل مشكلات الاتصال.</div>
+</div>
+<div class="callout"><b>المتطلبات السابقة:</b> أساسيات IP Addressing وSubnetting وDNS وDHCP وTCP/UDP والمنافذ وRouting.</div>
+</section>
+
+<section class="lesson" id="l17">
+<div class="lesson-head"><div class="num">LECTURE 17 · المحاضرة السابعة عشرة</div><h2>Network Troubleshooting</h2><p>تعلم طريقة منظمة لتحديد مكان المشكلة وسببها بدلًا من تجربة حلول عشوائية.</p></div>
+<div class="content">
+<h3>1. أهداف المحاضرة</h3>
+<ul><li>فهم معنى Network Troubleshooting وأهميته.</li><li>اتباع خطوات منظمة لتشخيص أعطال الاتصال.</li><li>استخدام أوامر النظام الأساسية لفحص إعدادات الشبكة والاتصال.</li><li>التمييز بين مشكلة الجهاز ومشكلة الشبكة أو الخدمة.</li><li>توثيق المشكلة والاختبارات والنتيجة.</li></ul>
+<h3>2. ما المقصود بـ Network Troubleshooting؟</h3>
+<p>هو أسلوب منظم لاكتشاف سبب العطل في الشبكة ثم اتخاذ إجراء مناسب لإصلاحه والتحقق من عودة الخدمة. قد تكون المشكلة في كابل، أو إعداد IP، أو البوابة الافتراضية، أو DNS، أو الراوتر، أو الخادم، أو في الخدمة نفسها.</p>
+<div class="callout"><b>قاعدة مهمة:</b> لا تبدأ بتغيير إعدادات كثيرة في وقت واحد. اجمع معلومات، واختبر فرضية واحدة كل مرة، وسجل النتيجة حتى تعرف ما الذي أدى إلى الحل.</div>
+<h3>3. منهجية تشخيص المشكلة</h3>
+<div class="flow"><span>Identify</span><i>→</i><span>Gather Information</span><i>→</i><span>Test</span><i>→</i><span>Fix</span><i>→</i><span>Verify</span><i>→</i><span>Document</span></div>
+<table><thead><tr><th>المرحلة</th><th>ماذا نفعل؟</th></tr></thead><tbody>
+<tr><td>1. Identify</td><td>تحديد الأعراض: هل جهاز واحد متأثر أم كل الأجهزة؟ هل المشكلة في موقع واحد أم كل الخدمات؟</td></tr>
+<tr><td>2. Gather Information</td><td>جمع عنوان IP والبوابة وDNS ورسائل الخطأ ووقت بداية المشكلة وأي تغييرات حديثة.</td></tr>
+<tr><td>3. Form a Hypothesis</td><td>اقتراح سبب محتمل بناءً على المعلومات المتاحة.</td></tr>
+<tr><td>4. Test</td><td>تنفيذ اختبار بسيط يثبت أو يستبعد الفرضية.</td></tr>
+<tr><td>5. Resolve</td><td>تطبيق الحل المناسب بعد فهم السبب، وضمن الصلاحيات.</td></tr>
+<tr><td>6. Verify & Document</td><td>التأكد من عودة الخدمة وتوثيق السبب والحل والنتيجة.</td></tr>
+</tbody></table>
+<h3>4. ابدأ من الطبقة الأقرب للجهاز</h3>
+<p>من المفيد فحص الاتصال تدريجيًا من الجهاز نفسه باتجاه الشبكة والخدمات. هذا الترتيب يساعد على تضييق نطاق المشكلة.</p>
+<div class="grid">
+<div class="tile"><b>Physical / Link</b>هل الكابل متصل؟ هل Wi-Fi متصل؟ هل مؤشر منفذ الشبكة يعمل؟</div>
+<div class="tile"><b>IP Configuration</b>هل الجهاز لديه عنوان IP وقناع شبكة وبوابة صحيحة؟</div>
+<div class="tile"><b>Local Gateway</b>هل يستطيع الجهاز الوصول إلى البوابة الافتراضية؟</div>
+<div class="tile"><b>DNS</b>هل يمكن تحويل اسم النطاق إلى عنوان IP؟</div>
+<div class="tile"><b>Remote Service</b>هل الخدمة المطلوبة متاحة على الخادم والوجهة؟</div>
+</div>
+<h3>5. أوامر أساسية في Windows</h3>
+<table><thead><tr><th>الأمر</th><th>الوظيفة</th><th>متى نستخدمه؟</th></tr></thead><tbody>
+<tr><td class="ltr">ipconfig</td><td>عرض إعدادات IP الأساسية.</td><td>للتأكد من عنوان IP والبوابة.</td></tr>
+<tr><td class="ltr">ipconfig /all</td><td>عرض تفاصيل إضافية مثل DNS وDHCP وMAC.</td><td>لفحص إعدادات المحول كاملة.</td></tr>
+<tr><td class="ltr">ping</td><td>اختبار إمكانية الوصول باستخدام ICMP Echo عند السماح به.</td><td>لفحص الاتصال بعنوان أو اسم.</td></tr>
+<tr><td class="ltr">tracert</td><td>عرض المسار التقريبي للحزم إلى الوجهة.</td><td>للمساعدة في تحديد أين قد يتوقف المسار.</td></tr>
+<tr><td class="ltr">nslookup</td><td>الاستعلام عن DNS.</td><td>لفحص حل أسماء النطاقات.</td></tr>
+<tr><td class="ltr">arp -a</td><td>عرض جدول ARP المحلي.</td><td>لفهم ربط عناوين IPv4 بعناوين MAC على الشبكة المحلية.</td></tr>
+<tr><td class="ltr">netstat</td><td>عرض اتصالات الشبكة ومعلومات المنافذ.</td><td>للتعرف على الاتصالات المحلية النشطة.</td></tr>
+</tbody></table>
+<h3>6. أمثلة على استخدام الأوامر</h3>
+<p><b>أولًا: فحص إعدادات IP</b></p>
+<div class="code">ipconfig /all</div>
+<p>راجع IPv4 Address وSubnet Mask وDefault Gateway وDNS Servers. إذا كان العنوان غير متوقع أو لا توجد بوابة عند الحاجة، افحص إعدادات DHCP أو الإعداد اليدوي.</p>
+<p><b>ثانيًا: اختبار البوابة الافتراضية</b></p>
+<div class="code">ping 192.168.1.1</div>
+<p>استبدل العنوان بعنوان البوابة الفعلي في بيئة التدريب. نجاح الاختبار يدل على وجود استجابة من الوجهة، لكن فشل Ping لا يثبت وحده انقطاع الشبكة؛ فقد تكون رسائل ICMP محجوبة.</p>
+<p><b>ثالثًا: فحص DNS</b></p>
+<div class="code">nslookup example.com</div>
+<p>يعرض الأمر خادم DNS المستخدم والنتيجة التي أعادها. إذا فشل الاستعلام، قارن بين اختبار الوصول إلى عنوان IP واختبار الوصول باستخدام اسم النطاق.</p>
+<p><b>رابعًا: تتبع المسار</b></p>
+<div class="code">tracert example.com</div>
+<p>يعرض القفزات التي تظهر في الطريق إلى الوجهة. قد لا تستجيب بعض الأجهزة لرسائل التتبع، لذلك ظهور نجوم لا يعني بالضرورة وجود عطل عند تلك القفزة.</p>
+<h3>7. سيناريوهات شائعة للتدريب</h3>
+<table><thead><tr><th>المشكلة</th><th>احتمالات يجب فحصها</th><th>اختبار أولي</th></tr></thead><tbody>
+<tr><td>الجهاز لا يحصل على IP صحيح</td><td>DHCP أو اتصال Wi-Fi/الكابل أو إعداد يدوي خاطئ.</td><td class="ltr">ipconfig /all</td></tr>
+<tr><td>يمكن الوصول إلى الشبكة المحلية ولا يمكن فتح المواقع بالأسماء</td><td>إعداد DNS أو استجابة خادم DNS.</td><td class="ltr">nslookup example.com</td></tr>
+<tr><td>لا توجد استجابة من البوابة</td><td>اتصال محلي أو VLAN أو إعداد IP أو حجب ICMP.</td><td class="ltr">ipconfig /all + ping gateway</td></tr>
+<tr><td>خدمة واحدة لا تعمل</td><td>الخادم أو التطبيق أو المنفذ أو سياسة Firewall.</td><td>اختبار الخدمة وأدوات النظام المسموح بها.</td></tr>
+</tbody></table>
+<h3>8. مثال عملي: الإنترنت لا يعمل على جهاز واحد</h3>
+<ol><li>اسأل: هل المشكلة على جهاز واحد أم كل الأجهزة؟</li><li>افحص اتصال Wi-Fi أو الكابل.</li><li>نفذ <span class="ltr">ipconfig /all</span> وسجل IP والبوابة وDNS.</li><li>اختبر الوصول إلى البوابة باستخدام Ping، مع مراعاة احتمال حجب ICMP.</li><li>اختبر حل اسم نطاق باستخدام <span class="ltr">nslookup</span>.</li><li>قارن النتائج بجهاز آخر يعمل على نفس الشبكة.</li><li>بعد تحديد السبب، نفذ الإجراء المناسب ثم أعد الاختبارات.</li></ol>
+<div class="callout warning"><b>مهم:</b> لا تغيّر إعدادات الراوتر أو Firewall أو DHCP في شبكة حقيقية دون إذن ومسؤولية واضحة. التدريبات تُنفذ على شبكة المعمل أو محاكي مصرح به.</div>
+<h3>9. توثيق المشكلة</h3>
+<p>التوثيق يجعل حل المشكلة قابلًا للمراجعة ويساعد الفريق على عدم تكرار نفس خطوات التشخيص.</p>
+<table><thead><tr><th>عنصر التوثيق</th><th>مثال لما نسجله</th></tr></thead><tbody>
+<tr><td>Problem</td><td>جهاز طالب لا يستطيع فتح المواقع.</td></tr>
+<tr><td>Scope</td><td>جهاز واحد، بينما بقية الأجهزة تعمل.</td></tr>
+<tr><td>Evidence</td><td>نتيجة ipconfig وnslookup والاختبارات.</td></tr>
+<tr><td>Root Cause</td><td>السبب الذي أثبتته الاختبارات.</td></tr>
+<tr><td>Resolution</td><td>الإجراء الذي أعاد الخدمة.</td></tr>
+<tr><td>Verification</td><td>نتيجة الاختبارات بعد الإصلاح.</td></tr>
+</tbody></table>
+<div class="callout good"><b>خلاصة المحاضرة:</b> تشخيص الشبكات عملية منظمة تبدأ بفهم الأعراض وجمع البيانات، ثم الاختبار التدريجي، وتحديد السبب، وإصلاحه، والتحقق من النتيجة وتوثيقها.</div>
+<h3>10. أسئلة مراجعة</h3>
+<div class="quiz"><ol><li>ما المقصود بـ Network Troubleshooting؟</li><li>لماذا لا ننفذ عدة تغييرات في نفس الوقت أثناء التشخيص؟</li><li>ما المعلومات التي يعرضها ipconfig /all؟</li><li>ما وظيفة ping؟ ولماذا لا يثبت فشله دائمًا انقطاع الشبكة؟</li><li>متى نستخدم nslookup؟</li><li>ما فائدة tracert؟</li><li>ما الفرق بين حل المشكلة والتحقق من نجاح الحل؟</li></ol></div>
+</div></section>
+
+<section class="lesson" id="l18">
+<div class="lesson-head"><div class="num">LECTURE 18 · المحاضرة الثامنة عشرة</div><h2>Wireshark & Traffic Analysis</h2><p>التعرف على أداة تحليل الحزم وقراءة معلومات DNS وTCP لفهم سلوك الاتصال.</p></div>
+<div class="content">
+<h3>1. أهداف المحاضرة</h3>
+<ul><li>فهم معنى Packet Capture وTraffic Analysis.</li><li>التعرف على واجهة Wireshark وأجزاء عرض الحزم.</li><li>فهم المعلومات الأساسية التي تظهر في الحزمة.</li><li>ملاحظة استعلامات DNS واتصالات TCP.</li><li>ربط نتائج التحليل بمشكلات الاتصال الشائعة.</li></ul>
+<h3>2. ما هو Wireshark؟</h3>
+<p><span class="ltr">Wireshark</span> أداة لتحليل بروتوكولات الشبكة، تسمح بالتقاط حركة البيانات في واجهة شبكة متاحة ثم عرض تفاصيل الحزم والبروتوكولات التي تحتوي عليها. تستخدم في التعليم واستكشاف الأعطال وتحليل الشبكات ضمن بيئة مصرح بها.</p>
+<div class="callout warning"><b>الخصوصية والتصريح:</b> قد تحتوي حركة الشبكة على معلومات حساسة. التقط وحلل فقط حركة مرور معملك أو جهازك أو شبكة لديك تصريح واضح باستخدامها. لا تلتقط اتصالات الآخرين أو بياناتهم.</div>
+<h3>3. ما هي Packet؟</h3>
+<p>البيانات تنتقل عبر الشبكات في وحدات منظمة. تختلف التسمية حسب الطبقة: Frame في طبقة ربط البيانات، وPacket في طبقة الشبكة، وSegment في TCP. تحتوي كل وحدة على معلومات تحكم وعناوين وبيانات وفق البروتوكول المستخدم.</p>
+<div class="flow"><span>Ethernet Frame</span><i>contains</i><span>IP Packet</span><i>contains</i><span>TCP Segment / UDP Datagram</span><i>contains</i><span>Application Data</span></div>
+<h3>4. التعرف على واجهة Wireshark</h3>
+<div class="grid">
+<div class="tile"><b>Packet List</b>قائمة الحزم التي تم التقاطها، مع أعمدة مثل الوقت والمصدر والوجهة والبروتوكول.</div>
+<div class="tile"><b>Packet Details</b>تفاصيل البروتوكولات والحقول الموجودة في الحزمة المحددة.</div>
+<div class="tile"><b>Packet Bytes</b>عرض البيانات الخام بالصيغة السداسية عشرية والنصية عند توفرها.</div>
+<div class="tile"><b>Display Filter</b>تصفية الحزم المعروضة وفق تعبيرات محددة دون تغيير ملف الالتقاط الأصلي.</div>
+</div>
+<h3>5. خطوات تحليل Capture داخل المعمل</h3>
+<ol><li>افتح Wireshark واختر واجهة الشبكة الخاصة ببيئة التدريب المصرح بها.</li><li>ابدأ الالتقاط بعد تحديد هدف التجربة.</li><li>نفذ نشاطًا بسيطًا ومحددًا، مثل فتح صفحة تدريبية أو إجراء استعلام DNS تجريبي.</li><li>أوقف الالتقاط بعد انتهاء النشاط.</li><li>استخدم Display Filters لتقليل الحزم المعروضة.</li><li>اختر حزمة وافحص تفاصيل البروتوكولات والحقول.</li><li>اكتب استنتاجًا يربط ما رأيته بسلوك التطبيق.</li></ol>
+<h3>6. ما هو Display Filter؟</h3>
+<p>هو تعبير يُستخدم لتحديد الحزم التي تريد عرضها داخل Wireshark. الفلاتر التالية أمثلة تعليمية شائعة:</p>
+<table><thead><tr><th>الفلتر</th><th>ما الذي يعرضه؟</th></tr></thead><tbody>
+<tr><td class="ltr">dns</td><td>حزم DNS.</td></tr>
+<tr><td class="ltr">tcp</td><td>حزم TCP.</td></tr>
+<tr><td class="ltr">udp</td><td>حزم UDP.</td></tr>
+<tr><td class="ltr">icmp</td><td>حزم ICMP.</td></tr>
+<tr><td><span class="ltr">ip.addr == 192.168.1.10</span></td><td>حزم IPv4 التي يكون العنوان المحدد مصدرًا أو وجهة.</td></tr>
+<tr><td><span class="ltr">tcp.port == 443</span></td><td>حزم TCP التي يكون أحد طرفيها المنفذ 443.</td></tr>
+<tr><td><span class="ltr">dns.qry.name</span></td><td>الحزم التي تحتوي على حقل اسم استعلام DNS.</td></tr>
+</tbody></table>
+<div class="callout">تذكر: Display Filter يختلف عن Capture Filter. الأول يحدد ما يظهر بعد الالتقاط، أما الثاني فيحدد ما يتم التقاطه من البداية ويستخدم صياغة مختلفة.</div>
+<h3>7. تحليل DNS</h3>
+<p><span class="ltr">DNS (Domain Name System)</span> يحول أسماء النطاقات إلى سجلات مثل عناوين IP. عند تنفيذ استعلام DNS، يمكن أن نلاحظ طلبًا من العميل إلى خادم DNS ثم استجابة تحمل نتيجة الاستعلام أو حالة توضح سبب عدم الحصول على النتيجة.</p>
+<div class="flow"><span>DNS Query</span><i>→</i><span>DNS Server</span><i>→</i><span>DNS Response</span></div>
+<p>داخل Wireshark، عند اختيار حزمة DNS، يمكن فحص اسم النطاق المطلوب ونوع السجل ومعرّف الاستعلام وحالة الاستجابة، حسب نوع الرسالة.</p>
+<h3>8. تحليل TCP</h3>
+<p><span class="ltr">TCP (Transmission Control Protocol)</span> بروتوكول نقل يعتمد على الاتصال ويوفر آليات لترتيب البيانات وإعادة الإرسال والتحكم في التدفق. من أشهر المفاهيم التي نلاحظها في التحليل عملية إنشاء الاتصال المعروفة باسم Three-Way Handshake.</p>
+<div class="flow"><span>SYN</span><i>→</i><span>SYN, ACK</span><i>→</i><span>ACK</span><i>→</i><span>Connection Established</span></div>
+<table><thead><tr><th>الرسالة</th><th>الفكرة</th></tr></thead><tbody>
+<tr><td class="ltr">SYN</td><td>العميل يبدأ طلب إنشاء الاتصال.</td></tr>
+<tr><td class="ltr">SYN, ACK</td><td>الطرف الآخر يرد بالموافقة ويؤكد استلام طلب البدء.</td></tr>
+<tr><td class="ltr">ACK</td><td>العميل يؤكد الرد، ويصبح الاتصال جاهزًا لنقل البيانات.</td></tr>
+</tbody></table>
+<h3>9. مؤشرات قد تساعد في فهم مشكلة اتصال</h3>
+<table><thead><tr><th>الملاحظة</th><th>ما الذي قد تشير إليه؟</th><th>تنبيه في التفسير</th></tr></thead><tbody>
+<tr><td>DNS Query بلا Response ظاهر</td><td>قد تكون هناك مشكلة في الوصول إلى DNS أو أن الرد لم يظهر في نقطة الالتقاط.</td><td>تحقق من مكان الالتقاط والفلاتر وسياق الشبكة.</td></tr>
+<tr><td>تكرار TCP Retransmissions</td><td>قد يرتبط بفقد الحزم أو ازدحام أو مشكلة مسار.</td><td>ليس دليلًا منفردًا على سبب محدد.</td></tr>
+<tr><td>TCP Reset</td><td>قد يشير إلى إنهاء الاتصال أو رفضه من أحد الأطراف.</td><td>افحص اتجاه الحزمة وسياق التطبيق.</td></tr>
+<tr><td>TCP Handshake غير مكتمل</td><td>قد تكون هناك مشكلة في الوصول أو الخدمة أو سياسات الشبكة.</td><td>قارن الالتقاط عند الطرفين إن أمكن وبشكل مصرح.</td></tr>
+</tbody></table>
+<h3>10. مثال تدريبي داخل المختبر</h3>
+<p>الهدف هو مشاهدة استعلام DNS واتصال TCP عادي من جهاز الطالب في بيئة التدريب، دون فحص بيانات مستخدمين آخرين.</p>
+<ol><li>ابدأ Capture على واجهة جهاز التدريب.</li><li>نفذ استعلام DNS لاسم نطاق تعليمي أو داخلي مخصص للمعمل.</li><li>استخدم الفلتر <span class="ltr">dns</span> وحدد رسالة Query ثم Response إن ظهرت.</li><li>نفذ اتصالًا عاديًا بخدمة ويب تدريبية مصرح بها.</li><li>استخدم الفلتر <span class="ltr">tcp</span> ولاحظ رسائل بدء الاتصال.</li><li>افتح تفاصيل الحزم وسجل المصدر والوجهة والمنافذ والأعلام الظاهرة.</li><li>أوقف الالتقاط واحفظ ملف التدريب فقط إذا كان ذلك مطلوبًا ووفق سياسة المعمل.</li></ol>
+<div class="code">Useful display filters
+
+dns
+tcp
+udp
+icmp
+tcp.port == 443
+ip.addr == 192.168.1.10</div>
+<h3>11. كيف نكتب نتيجة تحليل جيدة؟</h3>
+<p>لا يكفي أن نقول "ظهرت حزم كثيرة". اكتب ملاحظة محددة وقابلة للتحقق:</p>
+<ul><li>ما النشاط الذي نفذته؟</li><li>ما الفلتر المستخدم؟</li><li>ما البروتوكول الذي ظهر؟</li><li>ما عنوان المصدر والوجهة والمنفذ عند الحاجة؟</li><li>ما تسلسل الرسائل الذي لاحظته؟</li><li>ما الاستنتاج، وما حدود هذا الاستنتاج؟</li></ul>
+<div class="callout good"><b>خلاصة المحاضرة:</b> Wireshark يساعدنا على رؤية تفاصيل حركة الشبكة. تحليل DNS يوضح استعلامات الأسماء، وتحليل TCP يساعد على فهم إنشاء الاتصال وبعض مؤشرات مشكلاته.</div>
+<h3>12. أسئلة مراجعة</h3>
+<div class="quiz"><ol><li>ما وظيفة Wireshark؟</li><li>ما الفرق بين Packet List وPacket Details؟</li><li>ما الفرق بين Display Filter وCapture Filter؟</li><li>ما وظيفة DNS Query وDNS Response؟</li><li>رتب رسائل TCP Three-Way Handshake.</li><li>ماذا قد تعني TCP Retransmissions؟</li><li>لماذا يجب الحصول على تصريح قبل التقاط حركة الشبكة؟</li></ol></div>
+</div></section>
+
+<section class="panel" id="review">
+<h2>مراجعة تربط المحاضرتين</h2>
+<p>المحاضرة 17 تعلمنا كيف نحدد المشكلة بطريقة منظمة ونستخدم أوامر النظام. المحاضرة 18 تضيف مستوى أعمق من الملاحظة عن طريق قراءة الحزم وتحليل البروتوكولات.</p>
+<table><thead><tr><th>المفهوم</th><th>السؤال الأساسي</th></tr></thead><tbody>
+<tr><td>ipconfig</td><td>ما إعدادات الشبكة الحالية على الجهاز؟</td></tr>
+<tr><td>ping / tracert</td><td>هل توجد استجابة؟ وما المسار الظاهر إلى الوجهة؟</td></tr>
+<tr><td>nslookup</td><td>هل يعمل حل أسماء النطاقات؟</td></tr>
+<tr><td>Wireshark</td><td>ما الحزم والبروتوكولات التي ظهرت أثناء النشاط؟</td></tr>
+<tr><td>DNS Analysis</td><td>ما اسم النطاق المطلوب وما نتيجة الاستعلام؟</td></tr>
+<tr><td>TCP Analysis</td><td>كيف بدأ الاتصال؟ وهل تظهر مؤشرات تستحق الفحص؟</td></tr>
+</tbody></table>
+<h3>مصطلحات أساسية</h3>
+<p><span class="pill">Troubleshooting</span><span class="pill">ipconfig</span><span class="pill">ping</span><span class="pill">tracert</span><span class="pill">nslookup</span><span class="pill">ARP</span><span class="pill">Wireshark</span><span class="pill">Packet Capture</span><span class="pill">Display Filter</span><span class="pill">DNS</span><span class="pill">TCP</span><span class="pill">Three-Way Handshake</span><span class="pill">Retransmission</span></p>
+<h3>مخرجات التعلم المتوقعة</h3>
+<ul><li>يتبع الطالب خطوات واضحة لتشخيص مشكلة اتصال بسيطة.</li><li>يستخدم أوامر النظام المناسبة لجمع معلومات الشبكة.</li><li>يفسر نتائج الاختبارات مع معرفة حدود كل اختبار.</li><li>يتعرف على واجهة Wireshark ويستخدم Display Filters أساسية.</li><li>يحدد رسائل DNS وتسلسل TCP الأساسي في Capture تدريبي.</li><li>يكتب تقريرًا مختصرًا يصف المشكلة والأدلة والنتيجة.</li></ul>
+<div class="callout"><b>ملاحظة للمدرس وولي الأمر:</b> هذا الملف مادة شرح ومراجعة للمحاضرتين 17 و18 وفق المنهج المرسل. أنشطة التقاط وتحليل الحزم تنفذ فقط على جهاز أو شبكة تدريبية مصرح بها، مع مراعاة خصوصية المستخدمين.</div>
+</section>
+</main>
+<footer><b>Sunshine T Academy</b><br>بنحوّل الحلم لكود<br><small>Networking Track · Lectures 17 & 18</small></footer>
+</body></html>
